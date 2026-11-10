@@ -16,6 +16,11 @@ launch_args = [
         name="rviz_enable", default_value="false", description="enable rviz node"
     ),
     DeclareLaunchArgument(
+        name="publish_visualization",
+        default_value=LaunchConfiguration("rviz_enable"),
+        description="publish images, paths, points and loop-closure diagnostics; keep disabled for onboard flight over Wi-Fi (odometry and TF remain enabled)",
+    ),
+    DeclareLaunchArgument(
         name="config",
         default_value="euroc_mav",
         description="euroc_mav, tum_vi, rpng_aruco...",
@@ -85,6 +90,7 @@ def launch_setup(context):
             {"use_stereo": LaunchConfiguration("use_stereo")},
             {"max_cameras": LaunchConfiguration("max_cameras")},
             {"save_total_state": LaunchConfiguration("save_total_state")},
+            {"publish_visualization": LaunchConfiguration("publish_visualization")},
             {"config_path": config_path},
         ],
     )

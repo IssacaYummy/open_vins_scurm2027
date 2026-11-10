@@ -95,7 +95,7 @@ public:
    */
   void initialize_with_gt(Eigen::Matrix<double, 17, 1> imustate);
 
-  /// If we are initialized or not
+  /// Initialized with at least one completed visual or zero-velocity update
   bool initialized() { return is_initialized_vio && timelastupdate != -1; }
 
   /// Timestamp that the system was initialized at
@@ -215,7 +215,7 @@ protected:
   std::ofstream of_statistics;
   boost::posix_time::ptime rT1, rT2, rT3, rT4, rT5, rT6, rT7;
 
-  // Track how much distance we have traveled
+  // Last completed visual or zero-velocity update, also used for distance tracking
   double timelastupdate = -1;
   double distance = 0;
 

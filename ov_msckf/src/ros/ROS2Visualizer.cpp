@@ -243,17 +243,17 @@ void ROS2Visualizer::visualize() {
     start_time_set = true;
   }
 
-  // publish state
-  publish_state();
-
-  // publish points
-  publish_features();
-
-  // Publish gt if we have it
-  publish_groundtruth();
-
-  // Publish keyframe information
-  publish_loopclosure_information();
+  // Reliable visualization streams (especially images and growing paths) can
+  // block on a remote RViz over Wi-Fi. Flight launches can disable these while
+  // keeping IMU-rate odometry and TF in visualize_odometry() independent.
+  bool publish_visualization = true;
+  _node->get_parameter_or("publish_visualization", publish_visualization, true);
+  if (publish_visualization) {
+    publish_state();
+    publish_features();
+    publish_groundtruth();
+    publish_loopclosure_information();
+  }
 
   // Save total state
   if (save_total_state) {
@@ -644,6 +644,11 @@ void ROS2Visualizer::publish_state() {
 }
 
 void ROS2Visualizer::publish_images() {
+
+  bool publish_visualization = true;
+  _node->get_parameter_or("publish_visualization", publish_visualization, true);
+  if (!publish_visualization)
+    return;
 
   // Return if we have already visualized
   if (_app->get_state() == nullptr)
